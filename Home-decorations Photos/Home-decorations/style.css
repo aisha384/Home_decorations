@@ -20,7 +20,7 @@
   --text:      #efe3d3;
   --text-soft: #c9b8a6;
 
-  --font-head: "Fraunces", Georgia, serif;
+  --font-head: "Playfair Display", Georgia, serif;
   --font-body: "Figtree", system-ui, sans-serif;
 
   --radius: 14px;
@@ -83,6 +83,7 @@ h3 { font-size: 1.3rem; margin-bottom: .3rem; }
   background-repeat: no-repeat;
 }
 .photo.tall { aspect-ratio: 3 / 4; }
+.photo.square { aspect-ratio: 1 / 1; }
 .photo.rose  { background-image: var(--img), linear-gradient(135deg, var(--rose), var(--wine)); }
 .photo.brass { background-image: var(--img), linear-gradient(135deg, var(--brass), var(--walnut)); }
 .photo.wood  { background-image: var(--img), linear-gradient(135deg, var(--walnut), var(--olive)); }
@@ -129,3 +130,9 @@ footer { padding: 2.5rem 0; text-align: center; color: var(--text-soft); font-si
   .hero { min-height: 80vh; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ---------- Extra buttons ---------- */
+.btn-outline { background: transparent; color: var(--text); border: 2px solid var(--brass); margin-left: .6rem; }
+.btn-outline:hover { background: var(--brass); color: #2a1d19; }
+.to-top { position: fixed; right: 1.2rem; bottom: 1.2rem; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; background: var(--brass); color: #2a1d19; text-decoration: none; font-size: 1.3rem; }
+.to-top:hover { background: var(--rose); }
