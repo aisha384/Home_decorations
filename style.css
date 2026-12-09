@@ -1,0 +1,131 @@
+/* =========================================================
+   EASY EDIT GUIDE
+   1. Change colours and fonts in the :root block below.
+   2. Photos: put image files in the /images folder, then change
+      the file name in the style="--img:url(images/...)" of a
+      <figure class="photo"> in index.html.
+   ========================================================= */
+
+:root {
+  /* Palette taken from the reference photo */
+  --wine:   #5b2230;   /* burgundy table and lamp */
+  --olive:  #5d6130;   /* velvet armchair and curtains */
+  --rose:   #c9919b;   /* dusty pink chairs and throw */
+  --walnut: #4b2d20;   /* wooden floor and cabinets */
+  --brass:  #c8a14e;   /* lamps and trim */
+  --linen:  #e8dccb;   /* warm wall colour */
+
+  --bg:        #1d1411;  /* page background */
+  --bg-soft:   #2a1d19;  /* alternate sections */
+  --text:      #efe3d3;
+  --text-soft: #c9b8a6;
+
+  --font-head: "Fraunces", Georgia, serif;
+  --font-body: "Figtree", system-ui, sans-serif;
+
+  --radius: 14px;
+  --max: 1100px;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 1.05rem/1.65 var(--font-body);
+}
+a { color: var(--brass); }
+:focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; }
+
+.wrap { width: min(var(--max), 92%); margin-inline: auto; }
+section { padding: 5rem 0; }
+section.alt { background: var(--bg-soft); }
+
+h1, h2, h3 { font-family: var(--font-head); font-weight: 600; line-height: 1.15; }
+h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); margin-bottom: .6rem; }
+h3 { font-size: 1.3rem; margin-bottom: .3rem; }
+.lead { color: var(--text-soft); max-width: 60ch; margin-bottom: 2.5rem; }
+
+/* ---------- Navigation ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(29, 20, 17, .92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #3a2a24;
+}
+.nav .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; padding: .8rem 0; }
+.logo { font-family: var(--font-head); font-size: 1.35rem; color: var(--text); text-decoration: none; }
+.nav ul { display: flex; flex-wrap: wrap; gap: .3rem 1.3rem; list-style: none; padding: 0; }
+.nav ul a { color: var(--text-soft); text-decoration: none; font-size: .95rem; }
+.nav ul a:hover { color: var(--brass); }
+
+/* ---------- Hero ---------- */
+.hero { padding: 0; min-height: 88vh; display: grid; align-items: end; position: relative; overflow: hidden; }
+.hero .photo { position: absolute; inset: 0; border-radius: 0; --zoom: cover; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--bg) 8%, rgba(29,20,17,.55) 45%, rgba(29,20,17,.1)); }
+.hero .wrap { position: relative; z-index: 1; padding: 0 0 4rem; }
+.hero h1 { font-size: clamp(2.6rem, 7vw, 5rem); max-width: 14ch; margin-bottom: 1rem; }
+.hero p { max-width: 52ch; color: var(--text); margin-bottom: 1.8rem; }
+.btn {
+  display: inline-block; background: var(--brass); color: #2a1d19;
+  padding: .8rem 1.6rem; border-radius: 999px; font-weight: 600; text-decoration: none;
+}
+.btn:hover { background: var(--rose); }
+
+/* ---------- Photos (real image on top, palette gradient if missing) ---------- */
+.photo {
+  --img: none; --pos: center; --zoom: cover;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius);
+  background-image: var(--img), linear-gradient(135deg, var(--wine), var(--olive));
+  background-size: var(--zoom), cover;
+  background-position: var(--pos), center;
+  background-repeat: no-repeat;
+}
+.photo.tall { aspect-ratio: 3 / 4; }
+.photo.rose  { background-image: var(--img), linear-gradient(135deg, var(--rose), var(--wine)); }
+.photo.brass { background-image: var(--img), linear-gradient(135deg, var(--brass), var(--walnut)); }
+.photo.wood  { background-image: var(--img), linear-gradient(135deg, var(--walnut), var(--olive)); }
+
+/* ---------- Grids and cards ---------- */
+.grid { display: grid; gap: 1.6rem; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+.card .photo { margin-bottom: 1rem; }
+.card p { color: var(--text-soft); font-size: .98rem; }
+.card .tag { display: inline-block; margin-top: .6rem; font-size: .85rem; color: var(--brass); }
+
+/* Steps: a real sequence, so numbered */
+.steps { counter-reset: step; display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); padding: 0; list-style: none; }
+.steps li { counter-increment: step; background: var(--bg-soft); border-left: 4px solid var(--wine); padding: 1.3rem; border-radius: 0 var(--radius) var(--radius) 0; }
+.steps li::before { content: counter(step) "."; font-family: var(--font-head); font-size: 1.6rem; color: var(--rose); display: block; }
+.steps strong { display: block; margin-bottom: .2rem; }
+.steps span { color: var(--text-soft); font-size: .98rem; }
+
+/* ---------- Two-column feature ---------- */
+.split { display: grid; gap: 3rem; grid-template-columns: 1fr 1fr; align-items: center; }
+.split ul { padding-left: 1.2rem; color: var(--text-soft); }
+.split li { margin-bottom: .6rem; }
+.split li strong { color: var(--text); }
+
+/* ---------- Colour swatches ---------- */
+.swatches { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+.swatch { border-radius: var(--radius); overflow: hidden; background: var(--bg); border: 1px solid #3a2a24; }
+.swatch i { display: block; height: 110px; background: var(--c); }
+.swatch div { padding: .8rem 1rem 1rem; }
+.swatch b { display: block; font-family: var(--font-head); }
+.swatch small { color: var(--text-soft); display: block; line-height: 1.4; }
+
+/* ---------- Tips list ---------- */
+.tips { columns: 2; column-gap: 3rem; padding-left: 1.2rem; color: var(--text-soft); }
+.tips li { margin-bottom: .8rem; break-inside: avoid; }
+.tips strong { color: var(--text); }
+
+footer { padding: 2.5rem 0; text-align: center; color: var(--text-soft); font-size: .95rem; border-top: 1px solid #3a2a24; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 760px) {
+  section { padding: 3.5rem 0; }
+  .split { grid-template-columns: 1fr; gap: 1.8rem; }
+  .tips { columns: 1; }
+  .hero { min-height: 80vh; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
